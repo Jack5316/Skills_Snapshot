@@ -1,0 +1,939 @@
+{
+  "skills": {
+    "nano-loop": {
+      "description": "Persistent condition-based agent daemon. Watches the vault and fires skills autonomously when conditions are met (new files, time elapsed, on-start). Use when user asks to start/stop the background agent, check agent status, view goals, or /nano-loop.",
+      "commands": [
+        "python3 _scripts/nano_loop.py start",
+        "python3 _scripts/nano_loop.py stop",
+        "python3 _scripts/nano_loop.py status",
+        "python3 _scripts/nano_loop.py once"
+      ]
+    },
+    "chub": {
+      "description": "Fetch authoritative API docs from context-hub registry (Andrew Ng). Use before writing integration code for any third-party API to reduce hallucination. Commands: search, get, annotate, feedback, update.",
+      "commands": [
+        "chub update",
+        "chub search",
+        "chub get <id> --lang py"
+      ]
+    },
+    "org": {
+      "description": "Run all automation + reflect on the system. Use this skill to organize your Obsidian vault by executing all available scripts and performing self-reflection.",
+      "commands": [
+        "python3 _scripts/org_skill.py"
+      ]
+    },
+    "org-daily": {
+      "description": "Run daily automation scripts (ArXiv, HN, Reddit, news, Twitter).",
+      "commands": [
+        "python3 _scripts/org_skill.py --daily"
+      ]
+    },
+    "org-weekly": {
+      "description": "Run weekly automation scripts (weekly synthesis, self-reflection).",
+      "commands": [
+        "python3 _scripts/org_skill.py --weekly"
+      ]
+    },
+    "org-list": {
+      "description": "List all available automation scripts.",
+      "commands": [
+        "python3 _scripts/org_skill.py --list"
+      ]
+    },
+    "org-status": {
+      "description": "Check script execution status and recent runs.",
+      "commands": [
+        "python3 _scripts/org_skill.py --status"
+      ]
+    },
+    "org-logs": {
+      "description": "View recent script execution logs.",
+      "commands": [
+        "python3 _scripts/org_skill.py --logs"
+      ]
+    },
+    "ai-brief": {
+      "description": "Morning brew of AI news worth your time. Fetches ArXiv, HN, Reddit, skills.sh and synthesizes an AI-focused brief. Use when you want your daily AI digest, morning AI news, or /ai-brief.",
+      "commands": [
+        "python3 _scripts/ai_brief.py"
+      ]
+    },
+    "arxiv": {
+      "description": "Curate recent ArXiv papers by topic into an Obsidian digest note.",
+      "commands": [
+        "python3 _scripts/arxiv_digest.py"
+      ]
+    },
+    "hn": {
+      "description": "Create Hacker News newsletter digest.",
+      "commands": [
+        "python3 _scripts/hn_newsletter.py"
+      ]
+    },
+    "reddit": {
+      "description": "Curate and summarize content from Reddit.",
+      "commands": [
+        "python3 _scripts/reddit_digest.py"
+      ]
+    },
+    "news": {
+      "description": "Scrape and summarize Chinese news from tophub.today.",
+      "commands": [
+        "python3 _scripts/tophub_news_simple.py"
+      ]
+    },
+    "agent-news": {
+      "description": "Fetch world news from structured JSON APIs (World News API, NewsAPI.org, GNews) and RSS feeds. Use --use-api to activate paid API sources.",
+      "commands": [
+        "python3 _scripts/agent_news.py --use-api",
+        "python3 _scripts/agent_news.py --use-api --topic 'AI'",
+        "python3 _scripts/agent_news.py --list-sources"
+      ]
+    },
+    "twitter": {
+      "description": "Capture and summarize Twitter content.",
+      "commands": [
+        "python3 _scripts/twitter_capture.py"
+      ]
+    },
+    "bookmark": {
+      "description": "Process saved URLs into structured notes in your Obsidian vault.",
+      "commands": [
+        "python3 _scripts/bookmark_process.py"
+      ]
+    },
+    "cubox-rss": {
+      "description": "Automate RSS subscription to Cubox. Syncs RSS feeds to Cubox for reading. Use when you want to auto-save RSS items to Cubox, /cubox-rss, or Cubox RSS automation.",
+      "commands": [
+        "python3 _scripts/cubox_rss.py"
+      ]
+    },
+    "book": {
+      "description": "Manage and generate book notes from AI or Kindle clippings.",
+      "commands": [
+        "python3 _scripts/book_notes.py"
+      ]
+    },
+    "movie": {
+      "description": "Create movie notes with review, quotes, cast, and plot summary.",
+      "commands": [
+        "python3 _scripts/movie_notes.py"
+      ]
+    },
+    "person": {
+      "description": "Create and manage person profiles for people you follow or study.",
+      "commands": [
+        "python3 _scripts/person_profile.py"
+      ]
+    },
+    "project": {
+      "description": "Track ongoing personal projects with logging and status updates.",
+      "commands": [
+        "python3 _scripts/project_track.py"
+      ]
+    },
+    "goal": {
+      "description": "Track and review goals against daily/weekly synthesis logs.",
+      "commands": [
+        "python3 _scripts/goal_track.py"
+      ]
+    },
+    "habit": {
+      "description": "Log and analyze behavioral patterns and habit tracking.",
+      "commands": [
+        "python3 _scripts/habit_track.py"
+      ]
+    },
+    "meeting": {
+      "description": "Structure notes and action items from meeting conversations.",
+      "commands": [
+        "python3 _scripts/meeting_notes.py"
+      ]
+    },
+    "weekly": {
+      "description": "Generate weekly cross-source content synthesis for your Obsidian vault.",
+      "commands": [
+        "python3 _scripts/weekly_synthesis.py"
+      ]
+    },
+    "daily-synthesis": {
+      "description": "Generate daily cross-domain synthesis of your notes and insights.",
+      "commands": [
+        "python3 _scripts/daily_synthesis.py"
+      ]
+    },
+    "essay": {
+      "description": "Write long-form essays from accumulated insights in your vault.",
+      "commands": [
+        "python3 _scripts/essay.py"
+      ]
+    },
+    "concept": {
+      "description": "Extract and define recurring concepts across your reading and notes.",
+      "commands": [
+        "python3 _scripts/concept_extract.py"
+      ]
+    },
+    "connect": {
+      "description": "Find relationships between notes, ideas, and concepts in your vault.",
+      "commands": [
+        "python3 _scripts/knowledge_graph.py"
+      ]
+    },
+    "rag": {
+      "description": "Retrieval-Augmented Generation over your Obsidian vault. Query your knowledge base with hybrid retrieval (keyword + graph expansion via wikilinks). Inspired by LightRAG. Use when you want to ask questions about your notes, search your vault with AI synthesis, or /rag.",
+      "commands": [
+        "python3 _scripts/rag_query.py"
+      ]
+    },
+    "filter": {
+      "description": "Precision RAG search over your Obsidian vault. Find exactly and precisely the relevant information on a topic using multi-strategy retrieval, passage-level chunking, and AI reranking. Use when you need exact matches, precise extraction, or to filter vault content to only what's relevant.",
+      "commands": [
+        "python3 _scripts/filter_query.py"
+      ]
+    },
+    "deep-research": {
+      "description": "Multi-step deep research orchestration inspired by OpenAI Deep Research and HKUDS (AI-Researcher, Auto-Deep-Research, AutoAgent). Produces comprehensive reports from vault RAG, external sources, and steelmanned opposing views. Use when user asks for deep research, comprehensive report, thorough investigation, or /deep-research.",
+      "commands": [
+        "python3 _scripts/deep_research.py"
+      ]
+    },
+    "debate": {
+      "description": "Steelman opposing views on topics you're exploring to strengthen your understanding.",
+      "commands": [
+        "python3 _scripts/debate_steelman.py"
+      ]
+    },
+    "flashcard": {
+      "description": "Generate spaced repetition flashcards from your content for effective learning.",
+      "commands": [
+        "python3 _scripts/flashcard_generate.py"
+      ]
+    },
+    "thread": {
+      "description": "Convert insights into Twitter/X threads for sharing your knowledge.",
+      "commands": [
+        "python3 _scripts/thread_from_insights.py"
+      ]
+    },
+    "official-wechat-publisher": {
+      "description": "Publish articles to WeChat Official Account (微信公众号) quickly. Converts Obsidian notes to WeChat-compatible format for paste or API draft. Use when you want to publish to 公众号, 微信公众平台, or Weixin Gongzhonghao.",
+      "commands": [
+        "python3 _scripts/wechat_official_publish.py"
+      ]
+    },
+    "md2wechat": {
+      "description": "Write and format WeChat Official Account (微信公众号) articles. Markdown → WeChat HTML with themes (default, bytedance, chinese, apple, sports). Use when you want to write 公众号 articles, format for WeChat, md2wechat, or publish to 微信公众平台.",
+      "commands": [
+        "python3 _scripts/md2wechat_skill.py"
+      ]
+    },
+    "skill-grab": {
+      "description": "Collect latest best skills from skills.sh to enhance your capabilities.",
+      "commands": [
+        "python3 _scripts/skill_grab.py"
+      ]
+    },
+    "skill-snapshot": {
+      "description": "Git versioned backups of Claude skills: init _logs/skill-snapshots, scan, save/restore with tags (skill/v1), list, diff. Optional GitHub remote. Use before editing skills, to roll back, or /skill-snapshot.",
+      "commands": [
+        "python3 _scripts/skill_snapshot.py"
+      ]
+    },
+    "product-hunt": {
+      "description": "Find the best shiny new tools from Product Hunt. Fetches the daily feed, curates top products with AI, and saves a digest to your vault. Use when you want to discover new tools, check what's trending on Product Hunt, or /product-hunt.",
+      "commands": [
+        "python3 _scripts/product_hunt.py"
+      ]
+    },
+    "api": {
+      "description": "Find the best database and API interfaces for a particular subject. Recommends databases, REST/GraphQL APIs, SDKs, and data interfaces for any topic or use case. Use when you need APIs for a domain, want database recommendations, or /api.",
+      "commands": [
+        "python3 _scripts/api_finder.py"
+      ]
+    },
+    "til": {
+      "description": "Today I Learned quick capture for fleeting knowledge moments.",
+      "commands": [
+        "python3 _scripts/til_capture.py"
+      ]
+    },
+    "question": {
+      "description": "Capture open questions for future research and investigation.",
+      "commands": [
+        "python3 _scripts/question_capture.py"
+      ]
+    },
+    "job-seeking": {
+      "description": "Aggregate latest job listings from V2EX 酷工作 and RemoteOK for China job search. Use when user asks for job digest, job listings, 招聘, 找工作, or /job-seeking.",
+      "commands": [
+        "python3 _scripts/job_seeking.py"
+      ]
+    },
+    "dictionary": {
+      "description": "Search Longman Dictionary of Contemporary English (LDOCE) for word meaning, etymology (origin), and corpus examples. Use when user asks to look up a word, check definition, etymology, or /dictionary.",
+      "commands": [
+        "python3 _scripts/dictionary.py"
+      ]
+    },
+    "wiki": {
+      "description": "Quickly learn about anything using the Feynman technique, presented as a wiki-style tutorial. Use when user wants to learn a topic, understand something, get a tutorial, or /wiki.",
+      "commands": [
+        "python3 _scripts/wiki.py"
+      ]
+    },
+    "quotes": {
+      "description": "Find inspirational quotes by subject or from famous people. Uses Quotable.io plus AI for movie lines. Use when user asks for quotes, inspirational quotes, famous quotes, movie lines, quotes by topic/author, or /quotes.",
+      "commands": [
+        "python3 _scripts/quotes.py"
+      ]
+    },
+    "prompt": {
+      "description": "Generate well-structured and orchestrated prompts. Create prompts with clear role, context, task, output format, and constraints. Apply templates to content, design multi-step workflows, or generate custom prompts from descriptions. Use when you need prompt engineering, structured prompts, or /prompt.",
+      "commands": [
+        "python3 _scripts/prompt_skill.py"
+      ]
+    },
+    "alignment": {
+      "description": "Update a skill in a strategic, reflective, purposeful, and systematic way. Analyzes skills through the ALIGNMENT framework and produces actionable improvement recommendations. Use when you want to refine a skill, improve skill quality, or align a skill with PAI framework.",
+      "commands": [
+        "python3 _scripts/alignment_skill.py"
+      ]
+    },
+    "gateway": {
+      "description": "Skill map and integration guide. Tracks skills, relationships, FCLG (Functions, Connections, Limitations, Guidance). Use when creating a new skill, navigating skills, understanding relationships, or /gateway.",
+      "commands": [
+        "python3 _scripts/gateway.py"
+      ]
+    },
+    "scheduler": {
+      "description": "Automate and schedule tasks (skills/pipelines) to run automatically. Uses launchd on macOS. Use when user asks to schedule tasks, automate execution, run skills automatically, or /scheduler.",
+      "commands": [
+        "python3 _scripts/scheduler.py"
+      ]
+    },
+    "things": {
+      "description": "Add and manage actionable items in Things (macOS) via URL scheme. Add to-dos, projects, update tasks. Use when user asks to add tasks to Things, create to-dos, or /things.",
+      "commands": [
+        "python3 _scripts/things.py"
+      ]
+    },
+    "things-mac": {
+      "description": "Manage Things 3 via the `things` CLI on macOS (URL scheme add/update; read/search/list local Things database). Use when adding tasks, listing inbox/today/upcoming, searching, or browsing projects/areas/tags.",
+      "commands": [
+        "things inbox --limit 50",
+        "things today",
+        "things upcoming",
+        "things search \"query\"",
+        "things projects",
+        "things areas",
+        "things tags",
+        "things --dry-run add \"Title\"",
+        "things add \"Title\" --notes \"...\" --when today"
+      ]
+    },
+    "notify": {
+      "description": "Send macOS system notifications. Use for pipeline/scheduler completion alerts. Use when user asks to notify, send notification, or /notify.",
+      "commands": [
+        "python3 _scripts/notify.py"
+      ]
+    },
+    "web-fetch": {
+      "description": "Fetch URL and extract content as markdown. Generic URL-to-markdown. Use when user asks to fetch URL, extract web content, or /web-fetch.",
+      "commands": [
+        "python3 _scripts/web_fetch.py"
+      ]
+    },
+    "web-search": {
+      "description": "Search the web via Brave Search API. Use when user asks to search the web, web search, or /web-search.",
+      "commands": [
+        "python3 _scripts/web_search.py"
+      ]
+    },
+    "zen": {
+      "description": "Grounding, presence, and intentional focus skill for mindful productivity.",
+      "commands": [
+        "python3 _scripts/self_reflection.py reflect"
+      ]
+    },
+    "reflect": {
+      "description": "Generate self-reflection report and save as Obsidian note.",
+      "commands": [
+        "python3 _scripts/self_reflection.py reflect --save"
+      ]
+    },
+    "evolve": {
+      "description": "Run system self-evolution and improvement cycle.",
+      "commands": [
+        "python3 _scripts/self_evolution.py cycle"
+      ]
+    },
+    "skill-evolve": {
+      "description": "Score skill fitness with GDI and auto-improve SKILL.md files using the gene pool (EvoMap) and compounding cycles (BotLearn). Use when user asks to improve skills, audit the skill ecosystem, run skill evolution, check skill health, or /skill-evolve.",
+      "commands": [
+        "python3 _scripts/skill_evolution.py fitness",
+        "python3 _scripts/skill_evolution.py evolve --all --priority high --confirm",
+        "python3 _scripts/skill_evolution.py gene stats",
+        "python3 _scripts/skill_evolution.py report"
+      ]
+    },
+    "skill-evolve-report": {
+      "description": "Generate skill evolution fitness report with GDI scores and improvement opportunities. Use when user asks for skill health report, skill fitness summary, or /skill-evolve-report.",
+      "commands": [
+        "python3 _scripts/skill_evolution_report.py"
+      ]
+    },
+    "insights": {
+      "description": "Run iterative insight enhancement cycle for continuous system improvement.",
+      "commands": [
+        "python3 _scripts/insight_enhancement.py"
+      ]
+    },
+    "review": {
+      "description": "Monthly/quarterly system review to assess overall health and effectiveness.",
+      "commands": [
+        "python3 _scripts/review_system.py"
+      ]
+    },
+    "obsidian-vault": {
+      "description": "Comprehensive vault analytics and health monitoring. Analyze file statistics, tags, links, tasks, and overall vault health. Use when asked about vault statistics, health, analytics, or to check the state of the Obsidian vault.",
+      "commands": [
+        "python3 _scripts/obsidian_vault_analytics.py --save"
+      ]
+    },
+    "obsidian-tasks": {
+      "description": "Advanced task management using Obsidian's native task system. List tasks, filter by status, manage priorities, add tasks to daily notes, and track completion rates. Use when asked about tasks, todos, task management, or to check what needs to be done.",
+      "commands": [
+        "python3 _scripts/obsidian_task_manager.py"
+      ]
+    },
+    "obsidian-links": {
+      "description": "Knowledge graph and link structure analysis. Detect orphan files, dead-ends, unresolved links, find central hubs, and assess overall link health. Use when asked about links, graph connectivity, orphans, or knowledge graph health.",
+      "commands": [
+        "python3 _scripts/obsidian_link_analyzer.py --save"
+      ]
+    },
+    "second-brain-audit": {
+      "description": "Second brain audit — vault health + PARA check. Runs obsidian-vault, obsidian-links, obsidian-tasks, knowledge-graph, and clean. Use when user asks for second brain audit, vault health check, PARA audit, knowledge base audit, or /second-brain-audit.",
+      "commands": [
+        "python3 _scripts/pipeline.py --run second-brain-audit"
+      ]
+    },
+    "clean": {
+      "description": "Find and remove redundant notes with your permission. Detects exact duplicates, empty/stub notes, and optional near-duplicates. Always asks before removing. Use when you want to clean the vault, remove duplicates, or declutter notes.",
+      "commands": [
+        "python3 _scripts/clean_redundant.py scan"
+      ]
+    },
+    "memory": {
+      "description": "Memory Consolidator - Persist information to LLM/Agent memory. Add preferences, facts, patterns, and workflows to your LLM Context folder for Kilo Code and AI assistants to remember permanently. Use when asked to remember something, save a preference, or store information for later.",
+      "commands": [
+        "python3 _scripts/memory_consolidator.py --summary"
+      ]
+    },
+    "random-walk": {
+      "description": "Explore your Obsidian vault through serendipitous discovery. Randomly selects notes, traces connection paths, and suggests research directions. Use when you want to discover forgotten insights, find unexpected connections, or need inspiration for research topics.",
+      "commands": [
+        "python3 _scripts/random_walk.py --save"
+      ]
+    },
+    "deepseek": {
+      "description": "Chat with DeepSeek API for cost-effective AI conversations. Use DeepSeek to reduce model usage costs while maintaining high-quality AI responses. Use when user says \"deepseek\", \"/deepseek\", or wants a cost-effective AI conversation.",
+      "commands": [
+        "python3 _scripts/deepseek_chat.py"
+      ]
+    },
+    "mole": {
+      "description": "Mole Mac Storage Cleaner - Clean your Mac storage by removing temporary files, caches, logs, and other unnecessary files. Inspired by https://github.com/tw93/Mole. Use when user asks to clean Mac storage, free up disk space, or clean cache/log files.",
+      "commands": [
+        "python3 _scripts/mole_cleaner.py"
+      ]
+    },
+    "diverge": {
+      "description": "Divergent thinking skill - exploratory idea generation, branching exploration, cross-domain connections, and creative brainstorming. Use when you want to expand possibilities, generate many ideas, explore different directions, or make unexpected connections.",
+      "commands": [
+        "python3 _scripts/diverge.py"
+      ]
+    },
+    "converge": {
+      "description": "Convergent thinking skill - synthesis, prioritization, decision making, and actionable next steps. Use when you need to narrow down options, make decisions, prioritize, find patterns, or identify concrete next steps.",
+      "commands": [
+        "python3 _scripts/converge.py"
+      ]
+    },
+    "thinking-pattern": {
+      "description": "Decode the thinking pattern underlying your writing. Analyzes text to reveal reasoning style, argument structure, cognitive frameworks, assumptions, and blind spots. Use when you want to understand how you think by examining what you write, or /thinking-pattern.",
+      "commands": [
+        "python3 _scripts/thinking_pattern.py"
+      ]
+    },
+    "curl": {
+      "description": "Information curation skill - gather, filter, organize, and synthesize information from multiple sources in your Obsidian vault. Use when you want to collect information on a topic, build reading lists, organize knowledge, or synthesize what you've learned.",
+      "commands": [
+        "python3 _scripts/curl.py"
+      ]
+    },
+    "gradient": {
+      "description": "Gradient descent inspired iterative refinement - gradually improve ideas, text, and solutions through multiple refinement cycles. Use when you want to iteratively improve something, get constructive critique, compare versions, or progressively enhance your work.",
+      "commands": [
+        "python3 _scripts/gradient.py"
+      ]
+    },
+    "source": {
+      "description": "Find the best Substack, newsletter, blog, Twitter post, podcast, wiki, article, YouTube video on a particular subject. Use when user asks for content recommendations, wants to learn about a topic, or needs the best sources on any subject.",
+      "commands": [
+        "python3 _scripts/source_finder.py"
+      ]
+    },
+    "meta-skill": {
+      "description": "Create new skills following the PAI framework guidelines from CLAUDE.md. Generates Python script templates, SKILL.md files, and guides you through the complete skill creation process.",
+      "commands": [
+        "python3 _scripts/meta_skill.py"
+      ]
+    },
+    "socrates": {
+      "description": "Socratic questioning method to explore and deepen understanding of a question or topic. Use the SOCRATES framework to uncover assumptions, clarify concepts, and reveal implications through thoughtful inquiry.",
+      "commands": [
+        "python3 _scripts/socrates.py"
+      ]
+    },
+    "pyq": {
+      "description": "Generate WeChat Moments (朋友圈) copywriting with hackable templates. Use when user asks for \"发朋友圈\", \"pyq\", \"wechat moments\", or \"/pyq\".",
+      "commands": [
+        "python3 _scripts/wechat_pyq.py"
+      ]
+    },
+    "ackup": {
+      "description": "Backup System - Comprehensive backup for personal AI infrastructure. Backup files, docs, important thoughts, AI system, profile, and memory. Use when you need to backup your Obsidian vault, AI configuration, personal profile, or memory.",
+      "commands": [
+        "python3 _scripts/backup_system.py --save"
+      ]
+    },
+    "school": {
+      "description": "Discover interesting facts and celebrate your alma maters - Xi'an Jiaotong-Liverpool University (XJTLU) and University College London (UCL). Use when you want to learn about your schools, their history, notable alumni, achievements, or just feel a sense of school pride.",
+      "commands": [
+        "python3 _scripts/school_info.py"
+      ]
+    },
+    "knowledge-graph": {
+      "description": "Comprehensive knowledge graph overview of your Obsidian vault. Visualize directory structure, file categories, knowledge hubs, thematic tags, and overall vault architecture. Use when you want a holistic picture of your knowledge graph, vault structure, or to understand how your knowledge is organized.",
+      "commands": [
+        "python3 _scripts/knowledge_graph.py --save"
+      ]
+    },
+    "ai-insight": {
+      "description": "Gain self-knowledge from vault data. Analyzes your notes across mindset, cognitive models, exploration frameworks, and key influences. Use when you want to understand yourself better, get a self-knowledge report, inner conflicts, values clarification, MBTI analysis, CBT/ACT insights, or /ai-insight.",
+      "commands": [
+        "python3 _scripts/ai_insight.py"
+      ]
+    },
+    "joke": {
+      "description": "Generate dad jokes (冷笑话) with a sense of humor. Creates punny, cheesy jokes on any topic. Use when user wants a joke, dad joke, 冷笑话, or /joke.",
+      "commands": [
+        "python3 _scripts/joke.py"
+      ]
+    },
+    "pipeline": {
+      "description": "Combine skills into sequential workflows. Run multiple skills in order, use named pipelines, or pick random skills. Use when you want to chain skills, run a workflow, create a pipeline, or /pipeline.",
+      "commands": [
+        "python3 _scripts/pipeline.py"
+      ]
+    },
+    "perspective": {
+      "description": "Analyze a problem through different thinkers' mindsets — Klaas, Wittgenstein, Naval, Hegel, Plato, Socrates, Seneca, Marcus Aurelius, Nietzsche, Confucius, Taleb, Munger, Arendt, Aristotle. Use when you want multiple perspectives, to think like different philosophers, or /perspective.",
+      "commands": [
+        "python3 _scripts/perspective.py"
+      ]
+    },
+    "inverse": {
+      "description": "Inverse thinking — compute reversely for problems, decisions, actions, and confusions. Inspired by linear algebra's inverse matrix and Charlie Munger's 'invert, always invert.' Use when you want to flip a problem, reverse a decision, undo an action, or dissolve confusion.",
+      "commands": [
+        "python3 _scripts/inverse.py"
+      ]
+    },
+    "alpha": {
+      "description": "Fetch and analyze stock market data using Alpha Vantage API.",
+      "commands": [
+        "python3 _scripts/alpha_vantage.py"
+      ]
+    },
+    "crypto": {
+      "description": "Fetch and analyze cryptocurrency market data using CoinGecko API.",
+      "commands": [
+        "python3 _scripts/crypto_market.py"
+      ]
+    },
+    "github": {
+      "description": "Fetch and digest GitHub activity from specified repositories.",
+      "commands": [
+        "python3 _scripts/github_digest.py"
+      ]
+    },
+    "podcast": {
+      "description": "Fetch and curate podcast episodes from RSS feeds.",
+      "commands": [
+        "python3 _scripts/podcast_digest.py"
+      ]
+    },
+    "email": {
+      "description": "Email digest skill (placeholder - configure IMAP or email API).",
+      "commands": [
+        "python3 _scripts/email_digest.py"
+      ]
+    },
+    "getnote": {
+      "description": "Get笔记 - 个人笔记和知识库管理工具。记录文字/链接/图片笔记，管理知识库，语义搜索召回。触发词：「记一下」「存到笔记」「保存这个链接」「查我的笔记」「搜一下」等。需配置 GETNOTE_API_KEY 和 GETNOTE_CLIENT_ID。",
+      "commands": []
+    },
+    "mem": {
+      "description": "Quick memory capture for fleeting thoughts without context switching.",
+      "commands": [
+        "python3 _scripts/mem_capture.py"
+      ]
+    },
+    "package": {
+      "description": "Analyze the status, health, completeness, and pipelines of your current skill configuration.",
+      "commands": [
+        "python3 _scripts/package_skill.py --save"
+      ]
+    },
+    "mental-model": {
+      "description": "Use Charlie Munger's multi mental model methodology to make better decisions based on important academic theories in basic subjects.",
+      "commands": []
+    },
+    "personalization": {
+      "description": "Build and manage your self-model in the digital world - remembers preferences, avoids dislikes, and personalizes interactions (e.g., 'I don't like crypto noise').",
+      "commands": []
+    },
+    "flomo": {
+      "description": "Send notes to flomo floating notes via webhook. Use when user says 'flomo', 'send to flomo', 'floating note', or /flomo.",
+      "commands": [
+        "python3 _scripts/flomo_send.py"
+      ]
+    },
+    "templater": {
+      "description": "Quickly create Obsidian templates. Create templates from built-in types (daily, meeting, project, permanent, fleeting) or generate custom templates from descriptions. Use when you want to create an Obsidian template, add a new note template, or /templater.",
+      "commands": [
+        "python3 _scripts/templater_skill.py"
+      ]
+    },
+    "article": {
+      "description": "Summarize articles and web content into structured notes.",
+      "commands": [
+        "python3 _scripts/article_summary.py"
+      ]
+    },
+    "bear-blog": {
+      "description": "Publish Obsidian notes to BearBlog.",
+      "commands": [
+        "python3 _scripts/bearblog_publish.py"
+      ]
+    },
+    "bilibili": {
+      "description": "Summarize Bilibili video content.",
+      "commands": [
+        "python3 _scripts/bilibili_summary.py"
+      ]
+    },
+    "youtube": {
+      "description": "Summarize YouTube videos.",
+      "commands": [
+        "python3 _scripts/youtube_summary.py"
+      ]
+    },
+    "nanobot": {
+      "description": "Leverage nanobot — ultra-lightweight personal AI assistant from HKUDS. Chat via nanobot agent, check status, start gateway, list skills. Use when user wants nanobot, /nanobot, or to interact with their nanobot assistant.",
+      "commands": [
+        "python3 _scripts/nanobot_skill.py"
+      ]
+    },
+    "algorithmic-art": {
+      "description": "Create generative algorithmic art using p5.js. Use when user wants to create generative art, algorithmic art, creative coding, p5.js sketches, procedural art, or visual art through code.",
+      "commands": []
+    },
+    "brand-guidelines": {
+      "description": "Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use it when brand colors or style guidelines, visual formatting, or company design standards apply.",
+      "commands": []
+    },
+    "canvas-design": {
+      "description": "Create sophisticated visual art and designs through a two-phase process: design philosophy then visual expression in PDF or PNG format. Use when the user wants to create visual art, design posters, or produce museum-quality visual output.",
+      "commands": []
+    },
+    "claude-api": {
+      "description": "Build apps with the Claude API or Anthropic SDK. TRIGGER when: code imports `anthropic`/`@anthropic-ai/sdk`/`claude_agent_sdk`, or user asks to use Claude API, Anthropic SDKs, or Agent SDK. DO NOT TRIGGER when: code imports `openai`/other AI SDK, general programming, or ML/data-science tasks.",
+      "commands": [
+        "python3 _scripts/claude_api.py"
+      ]
+    },
+    "doc-coauthoring": {
+      "description": "Collaboratively write documents, proposals, specs, PRDs, technical docs, and other written content. Use when user mentions writing docs, proposals, specs, technical specifications, or any structured written content.",
+      "commands": []
+    },
+    "docx": {
+      "description": "Use when user wants to create, read, edit, or manipulate Word documents (.docx files). Triggers for 'Word doc', '.docx', reports/memos/letters as Word files, tracked changes, TOC, page numbers, letterheads. Do NOT use for PDFs, spreadsheets, or Google Docs.",
+      "commands": []
+    },
+    "frontend-design": {
+      "description": "Create distinctive, production-grade frontend interfaces with high design quality. Use this skill when the user asks to build web components, pages, artifacts, posters, or applications (examples include websites, landing pages, dashboards, React components, HTML/CSS layouts, or when styling/beautifying any web UI). Generates creative, polished code and UI design that avoids generic AI aesthetics.",
+      "commands": [
+        "python3 _scripts/frontend_design.py"
+      ]
+    },
+    "internal-comms": {
+      "description": "Craft internal company communications including status updates, newsletters, incident reports, FAQ responses, and leadership updates. Use when user needs to write internal communications, team updates, or company announcements.",
+      "commands": []
+    },
+    "mcp-builder": {
+      "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).",
+      "commands": []
+    },
+    "pdf": {
+      "description": "Work with PDF files: read, extract text/tables, merge, split, rotate, watermark, create, fill forms, encrypt, OCR. Use when the user mentions a .pdf file or asks to produce one.",
+      "commands": []
+    },
+    "pptx": {
+      "description": "Create, edit, analyze, and work with PowerPoint presentations (.pptx files). Use when user mentions deck, slides, presentation, .pptx, PowerPoint, or wants to create visual slides.",
+      "commands": []
+    },
+    "skill-creator": {
+      "description": "Use when you need to create new skills for the Claude Code skill registry.",
+      "commands": [
+        "npx skills add openclaw/skill-creator/skill-creator"
+      ]
+    },
+    "slack-gif-creator": {
+      "description": "Knowledge and utilities for creating animated GIFs optimized for Slack. Use when users request animated GIFs for Slack like 'make me a GIF of X doing Y for Slack.'",
+      "commands": []
+    },
+    "theme-factory": {
+      "description": "Toolkit for styling artifacts with a theme. Artifacts can be slides, docs, reports, HTML landing pages, etc. 10 pre-set themes with colors/fonts to apply to any artifact, or generate a new theme on-the-fly.",
+      "commands": []
+    },
+    "web-artifacts-builder": {
+      "description": "Create sophisticated Claude.ai HTML artifacts using React, Tailwind CSS, and shadcn/ui components. Use when building complex web artifacts that need state management, routing, component libraries, or modern frontend tooling.",
+      "commands": []
+    },
+    "webapp-testing": {
+      "description": "Toolkit for interacting with and testing local web applications using Playwright. Use when user wants to test a web app, verify frontend functionality, debug UI behavior, capture browser screenshots, or view browser logs.",
+      "commands": []
+    },
+    "xlsx": {
+      "description": "Use any time a spreadsheet file is the primary input or output: open, read, edit, fix .xlsx/.xlsm/.csv/.tsv files; create spreadsheets from scratch; convert tabular formats. Trigger when user references a spreadsheet file by name/path. Do NOT trigger for Word docs, HTML reports, standalone scripts, database pipelines, or Google Sheets API integrations.",
+      "commands": []
+    },
+    "gongyi-kg": {
+      "description": "工艺文件知识图谱生成器。扫描工艺文件目录，读取 PDF 作业指导书，用 AI 生成结构化 Obsidian 知识图谱（产品体系、工艺流程、领域分类、项目地图、学习路径）。Use when you want to build or update the process engineering knowledge graph.",
+      "commands": [
+        "python3 _scripts/gongyi_knowledge_graph.py --save"
+      ]
+    },
+    "skill-hub": {
+      "description": "Search, browse, and install Claude Code skills from skills.sh and clawhub.ai into your local vault. Use when you want to discover new skills, install a skill from GitHub, convert a GitHub repo to a local Claude Code skill, browse trending skills, or /skill-hub.",
+      "commands": [
+        "python3 _scripts/skill_hub.py browse",
+        "python3 _scripts/skill_hub.py search <query>",
+        "python3 _scripts/skill_hub.py install <source/skill_id>",
+        "python3 _scripts/skill_hub.py convert <github-url>",
+        "python3 _scripts/skill_hub.py trending [--source hot]"
+      ]
+    },
+    "bibi": {
+      "description": "Summarize videos, audio, and podcasts via BibiGPT CLI. Supports YouTube, Bilibili, podcasts. Use when user asks to summarize a video/audio URL or /bibi.",
+      "commands": [
+        "bibi summarize \"<URL>\"",
+        "bibi summarize \"<URL>\" --async",
+        "bibi summarize \"<URL>\" --chapter",
+        "bibi summarize \"<URL>\" --subtitle",
+        "bibi auth check"
+      ]
+    },
+    "gene": {
+      "description": "Manage the gene pool — compounding library of proven skill improvement strategies (EvoMap GEP). Use when user asks to view genes, check gene pool, apply a gene, /gene, or gene stats.",
+      "commands": [
+        "python3 _scripts/skill_evolution.py gene list",
+        "python3 _scripts/skill_evolution.py gene stats",
+        "python3 _scripts/skill_evolution.py gene apply --id <id> --skill <name>"
+      ]
+    },
+    "obsidian-bases": {
+      "description": "Create and edit Obsidian Bases (.base files) with views, filters, formulas, and summaries. Use when working with .base files, creating database-like views of notes, or when the user mentions Bases, table views, card views, filters, or formulas in Obsidian.",
+      "commands": [
+        "python3 _scripts/obsidian_bases.py"
+      ]
+    },
+    "obsidian-markdown": {
+      "description": "Create and edit Obsidian Flavored Markdown with wikilinks, embeds, callouts, properties, and other Obsidian-specific syntax. Use when working with .md files in Obsidian, or when the user mentions wikilinks, callouts, frontmatter, tags, embeds, or Obsidian notes.",
+      "commands": [
+        "python3 _scripts/obsidian_markdown.py"
+      ]
+    },
+    "obsidian-cli": {
+      "description": "Interact with Obsidian vaults using the Obsidian CLI to read, create, search, and manage notes, tasks, properties, and more. Also supports plugin and theme development with commands to reload plugins, run JavaScript, capture errors, take screenshots, and inspect the DOM. Use when the user asks to interact with their Obsidian vault, manage notes, search vault content, perform vault operations from the command line, or develop and debug Obsidian plugins and themes.",
+      "commands": [
+        "python3 _scripts/obsidian_cli.py"
+      ]
+    },
+    "skill-vetter": {
+      "description": "Security-first vetting for OpenClaw skills. Use before installing any skill from ClawHub, GitHub, or other sources.",
+      "commands": [
+        "python3 _scripts/skill_vetter.py"
+      ]
+    },
+    "summarize": {
+      "description": "Summarize or extract text/transcripts from URLs, podcasts, and local files (great fallback for “transcribe this YouTube/video”).",
+      "commands": [
+        "python3 _scripts/summarize.py"
+      ]
+    },
+    "agent-browser": {
+      "description": "Use when an agent needs to interact with a web browser. Max 25 words.",
+      "commands": [
+        "npx skills add inferen-sh/skills/agent-browser"
+      ]
+    },
+    "weather": {
+      "description": "Get current weather and forecasts via wttr.in or Open-Meteo. Use when: user asks about weather, temperature, or forecasts for any location. NOT for: historical weather data, severe weather alerts, or detailed meteorological analysis. No API key needed.",
+      "commands": [
+        "python3 _scripts/weather.py"
+      ]
+    },
+    "notion-api": {
+      "description": ">",
+      "commands": [
+        "python3 _scripts/notion_api.py"
+      ]
+    },
+    "nano-pdf": {
+      "description": "Edit PDFs with natural-language instructions using the nano-pdf CLI.",
+      "commands": [
+        "python3 _scripts/nano_pdf.py"
+      ]
+    },
+    "baidu-search": {
+      "description": "Use when you need to perform web searches via Baidu's search engine.",
+      "commands": [
+        "npx skills add countbot-ai/countbot/baidu-search"
+      ]
+    },
+    "mcporter": {
+      "description": "Use the mcporter CLI to list, configure, auth, and call MCP servers/tools directly (HTTP or stdio), including ad-hoc servers, config edits, and CLI/type generation.",
+      "commands": [
+        "python3 _scripts/mcporter.py"
+      ]
+    },
+    "self-improving-agent": {
+      "description": "A universal self-improving agent that learns from ALL skill experiences. Uses multi-memory architecture (semantic + episodic + working) to continuously evolve the codebase. Auto-triggers on skill completion/error with hooks-based self-correction.",
+      "commands": [
+        "python3 _scripts/self_improving_agent.py"
+      ]
+    },
+    "find-skills": {
+      "description": "Helps users discover and install agent skills when they ask questions like \"how do I do X\", \"find a skill for X\", \"is there a skill that can...\", or express interest in extending capabilities. This skill should be used when the user is looking for functionality that might exist as an installable skill.",
+      "commands": [
+        "npx skills find [query]",
+        "npx skills add <owner/repo@skill> -g -y"
+      ]
+    },
+    "proactive-agent": {
+      "description": "Use when you need an agent that anticipates needs and takes initiative. Max 25 words.",
+      "commands": [
+        "npx skills add halthelobster/proactive-agent"
+      ]
+    },
+    "humanizer": {
+      "description": "|",
+      "commands": [
+        "python3 _scripts/humanizer.py"
+      ]
+    },
+    "brave-search": {
+      "description": "Web search and content extraction via Brave Search API. Use for searching documentation, facts, or any web content. Lightweight, no browser required.",
+      "commands": [
+        "python3 _scripts/brave_search.py"
+      ]
+    },
+    "blogwatcher": {
+      "description": "Use when you need to monitor blogs for new content.",
+      "commands": [
+        "npx skills add openclaw/blogwatcher"
+      ]
+    },
+    "ui-ux-pro-max": {
+      "description": "Use when you need to generate or enhance user interface and user experience designs.",
+      "commands": [
+        "npx skills add kimny1143/claude-code-template/ui-ux-pro-max"
+      ]
+    },
+    "auto-updater": {
+      "description": "Automatically update OpenClaw every night. Use when the user wants their agent to stay up-to-date with the latest OpenClaw version. Runs a cron job that stops the gateway, runs the update, and restarts.",
+      "commands": [
+        "_scripts/update-openclaw.sh"
+      ]
+    },
+    "ontology": {
+      "description": "Typed knowledge graph for structured agent memory and composable skills. Use when creating/querying entities (Person, Project, Task, Event, Document), linking related objects, enforcing constraints, planning multi-step actions as graph transformations, or when skills need to share state. Trigger on \"remember\", \"what do I know about\", \"link X to Y\", \"show dependencies\", entity CRUD, or cross-skill data access.",
+      "commands": [
+        "python3 _scripts/ontology.py"
+      ]
+    },
+    "qmd": {
+      "description": "Local hybrid search for markdown notes and docs. Use when searching notes, finding related content, or retrieving documents from indexed collections.",
+      "commands": [
+        "python3 _scripts/qmd.py"
+      ]
+    },
+    "clawdhub": {
+      "description": "Use the ClawdHub CLI to search, install, update, and publish agent skills from clawdhub.com. Use when you need to fetch new skills on the fly, sync installed skills to latest or a specific version, or publish new/updated skill folders with the npm-installed clawdhub CLI.",
+      "commands": [
+        "clawdhub search <query>",
+        "clawdhub install <skill-slug>",
+        "clawdhub update [skill-slug]",
+        "clawdhub update --all",
+        "clawdhub list",
+        "clawdhub explore"
+      ]
+    },
+    "news-summary": {
+      "description": "This skill should be used when the user asks for news updates, daily briefings, or what's happening in the world. Fetches news from trusted international RSS feeds and can create voice summaries.",
+      "commands": []
+    },
+    "apple-notes": {
+      "description": "Manage Apple Notes via the `memo` CLI on macOS (create, view, edit, delete, search, move, and export notes). Use when a user asks OpenClaw to add a note, list notes, search notes, or manage note folders.",
+      "commands": [
+        "python3 _scripts/apple_notes.py"
+      ]
+    },
+    "remotion-video-toolkit": {
+      "description": "Complete toolkit for programmatic video creation with Remotion + React. Covers animations, timing, rendering (CLI/Node.js/Lambda/Cloud Run), captions, 3D, charts, text effects, transitions, and media handling. Use when writing Remotion code, building video generation pipelines, or creating data-driven video templates.",
+      "commands": [
+        "python3 _scripts/remotion_video_toolkit.py"
+      ]
+    },
+    "superpowers@using-superpowers": {
+      "description": "Use when you need to access and apply superpowers within your Claude projects.",
+      "commands": [
+        "npx skills add obra/superpowers@using-superpowers"
+      ]
+    },
+    "self-reflection": {
+      "description": "Use when you need to analyze your own reasoning process to improve accuracy.",
+      "commands": [
+        "npx skills add hopyky/self-reflection"
+      ]
+    },
+    "a-stock-analysis": {
+      "description": "A股实时行情与分时量能分析（新浪数据源）。实时价格、分时成交量分布、主力动向、涨停封单；支持持仓与盈亏。Use when: A股行情、量能分析、主力动向、持仓管理。",
+      "commands": [
+        "uv run .claude/skills/a-stock-analysis/scripts/analyze.py",
+        "uv run .claude/skills/a-stock-analysis/scripts/portfolio.py"
+      ]
+    },
+    "china-stock-analysis": {
+      "description": "A股价值投资分析工具，提供股票筛选、个股深度分析、行业对比和估值计算功能。基于价值投资理论，使用akshare获取公开财务数据，适合低频交易的普通投资者。",
+      "commands": [
+        "python3 _scripts/china_stock_analysis.py"
+      ]
+    }
+  }
+}

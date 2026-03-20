@@ -1,0 +1,11 @@
+# Default configured Twitter accounts
+@AndrewYNg
+@kaboris
+@ylecun
+@karpathy
+@fchollet
+@OpenAI
+@DeepSeekAI
+@huggingface
+@demishassabis
+@JeffDean
