@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+  <!-- Enhanced animation placeholders (injected when enhanced styles are used):
+       {{ENHANCED_CSS}} - CSS keyframes for 3b1b/paperclip/handdrawn animations
+       {{SVG_DEFS}} - SVG filter definitions for hand-drawn effects
+       {{ENHANCED_JS}} - Optional JS for @property fallback -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{TITLE}}</title>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <style>
+    {{CUSTOM_CSS}}
+  </style>
+  {{ENHANCED_CSS}}
+</head>
+<body>
+  <div class="reveal">
+    <!-- SVG filter definitions for hand-drawn effects -->
+    {{SVG_DEFS}}
+    <div class="slides">
+      {{SLIDES_CONTENT}}
+    </div>
+  </div>
+  <script src="dist/reveal.js"></script>
+  <script src="plugin/notes/notes.js"></script>
+  {{OPTIONAL_PLUGINS}}
+  <script>
+    Reveal.initialize({
+      hash: true,
+      transition: '{{TRANSITION}}',
+      backgroundTransition: 'fade',
+      slideNumber: true,
+      plugins: [{{PLUGINS_LIST}}],
+      {{KATEX_CONFIG}}
+      totalTime: {{TOTAL_TIME}}
+    });
+  </script>
+  {{ENHANCED_JS}}
+</body>
+</html>
